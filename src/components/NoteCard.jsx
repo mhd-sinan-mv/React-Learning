@@ -6,6 +6,7 @@ function NoteCard(props,onDelete) {
             <p>{props.note.content}</p>
 
             <button onClick={()=>props.onDelete(props.note.id)}> Delete</button>
+            <button onClick={()=> props.onEdit(props.note.id)}>Edit</button>
         </div>
     );
 }
