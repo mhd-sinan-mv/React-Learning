@@ -36,6 +36,12 @@ function NoteList() {
         setContent("");// Clear the input fields
     }
 
+    function deleteNote(id){
+        const updatedNotes = notes.filter(note => note.id !== id);
+        setNotes(updatedNotes);
+
+    }
+
     return (
         <div>
             <h2>My Notes</h2>
@@ -49,7 +55,7 @@ function NoteList() {
 
 
             {notes.map(note => (
-                <NoteCard key={note.id} note={note} /> 
+                <NoteCard key={note.id} note={note} onDelete={deleteNote} /> 
                 // here note={note} this is actually what props is calling to get data , key={note.id} is just used to keep records of data and not to be used in props
             ))}
         </div>
