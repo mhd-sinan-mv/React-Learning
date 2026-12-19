@@ -26,6 +26,8 @@ function NoteList() {
     const [content,setContent] = useState("");
     const [editingId, setEditingId] = useState(null);
 
+    const [searchTerm,setSearchTerm] = useState("");
+
     function addNote(){
         if(title === "" || content === ""){
             alert("Content is needed");
@@ -75,10 +77,14 @@ function NoteList() {
         setContent("");
     }
 
+    const filteredNotes = notes.filter(note => note.title.toLowerCase().includes(searchTerm.toLowerCase()) || note.content.toLowerCase().includes(searchTerm.toLowerCase())); 
+    // here "includes" checks whether the input text is available in the target text
 
     return (
         <div>
             <h2>My Notes</h2>
+
+            <input type="text" placeholder="search a note....." value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}></input>
 
             <h3>Create a note</h3>
             <input type="text" value={title} onChange={(e) => setTitle(e.target.value)}></input>
@@ -90,7 +96,7 @@ function NoteList() {
              
 
 
-            {notes.map(note => (
+            {filteredNotes.map(note => (
                 <NoteCard key={note.id} note={note} onDelete={deleteNote} onEdit={editNote}/> 
                 // here note={note} this is actually what props is calling to get data , key={note.id} is just used to keep records of data and not to be used in props
             ))}
