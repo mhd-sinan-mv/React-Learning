@@ -3,30 +3,24 @@ import NoteCard from "./NoteCard";
 
 import {useState} from 'react';
 
+import { useEffect } from "react";
+
 function NoteList() {
-    const [notes,setNotes] = useState([
-        {
-            id: 1,
-            title: "Note 1",
-            content: "This is the content of note 1"
-        },
-        {
-            id: 2,
-            title: "Note 2",
-            content: "This is the content of note 2"
-        },
-        {
-            id: 3,
-            title: "Note 3",
-            content: "This is the content of note 3"
-        }
-    ]);
+    const [notes,setNotes] = useState(()=>{         // Why use () => inside useState? This is called lazy initialization. React runs the function to calculate the initial state rather than calculating it on every render.
+        const savedNotes = localStorage.getItem("notes");
+        return savedNotes ? JSON.parse(savedNotes) : [];
+});
 
     const [title,setTitle] = useState("");
     const [content,setContent] = useState("");
     const [editingId, setEditingId] = useState(null);
 
     const [searchTerm,setSearchTerm] = useState("");
+
+useEffect(()=>{
+    localStorage.setItem("notes",JSON.stringify(notes));
+},[notes]);
+
 
     function addNote(){
         if(title === "" || content === ""){
