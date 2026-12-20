@@ -1,4 +1,10 @@
-function Sidebar({notes}){
+import { useContext } from "react"
+import { NoteContext } from "../context/NoteContext"
+
+function Sidebar(){
+
+    const {notes} = useContext(NoteContext); 
+
     return (
         <div>
             <h2>NoteFlow</h2>

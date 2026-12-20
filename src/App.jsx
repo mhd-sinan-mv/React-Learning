@@ -1,6 +1,7 @@
 import Sidebar from './components/Sidebar';
 import NoteList from './components/NoteList';
 import {useState,useEffect} from "react";
+import { NoteContext } from './context/NoteContext';
 
 function App() {
         const [notes,setNotes] = useState(()=>{         // Why use () => inside useState? This is called lazy initialization. React runs the function to calculate the initial state rather than calculating it on every render.
@@ -13,9 +14,11 @@ function App() {
 
     return (
         <div>
-            <Sidebar  notes={notes}/>
-            <h1>NoteFlow</h1>
-            <NoteList notes={notes} setNotes={setNotes}/>
+            <NoteContext.Provider value={{notes,setNotes}}>{/* makes the context available to components inside it. */}
+                <Sidebar />
+                <h1>NoteFlow</h1>
+                <NoteList />
+            </NoteContext.Provider> 
         </div>
     );
 }

@@ -1,10 +1,13 @@
 import NoteCard from "./NoteCard"; 
 // since notecard is imported here , it is the child of this NoteList component , so we can use it here and pass data to it using props
 
-import {useState} from 'react';
+import {useState,useContext} from 'react';
+import { NoteContext } from "../context/NoteContext";
 
 
-function NoteList({notes,setNotes}) {
+function NoteList() {
+
+    const {notes,setNotes} = useContext(NoteContext);
 
     const [title,setTitle] = useState("");
     const [content,setContent] = useState("");
@@ -85,6 +88,7 @@ function NoteList({notes,setNotes}) {
 
             {filteredNotes.map(note => (
                 <NoteCard key={note.id} note={note} onDelete={deleteNote} onEdit={editNote}/> 
+                
                 // here note={note} this is actually what props is calling to get data , key={note.id} is just used to keep records of data and not to be used in props
             ))}
 
