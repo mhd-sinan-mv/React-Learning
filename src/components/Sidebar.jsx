@@ -1,9 +1,9 @@
-function Sidebar(){
+function Sidebar({notes}){
     return (
         <div>
             <h2>NoteFlow</h2>
             <ul>
-                <li>All notes</li>
+                <li>All notes {notes.length}</li>
                 <li>Favourites</li>
                 <li>Recently deleted</li>
             </ul>
